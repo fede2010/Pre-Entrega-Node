@@ -50,7 +50,9 @@ const [,, comando, argumento] = process.argv;
 
   if (comando === "GET"){
 
-        if (argumento.startsWith("products")){
+        if(!argumento){
+            console.log("Falta indicar products o products/id")
+        }else if (argumento.startsWith("products")){
 
             const [, id] = argumento.split("/")
 
@@ -59,12 +61,29 @@ const [,, comando, argumento] = process.argv;
   }
 
   if (comando === "POST"){
-        const [titulo, precio, categoria] = process.argv.slice(4)
+        const [titulo, precio, categoria] = process.argv.slice(3)
 
-        agregarProducto(titulo, precio, categoria)
+        if(!titulo || !precio || !categoria){
+            console.log("Faltan datos del producto")
+        }else if(!isNaN(Number(precio))){
+            agregarProducto(titulo, precio, categoria)
+        }else {
+            console.log("El precio no es un numero")
+        }
   }
 
   if (comando === "DELETE"){
-        const [, id] = argumento.split("/")
-        eliminarProducto(id)
+
+        if(!argumento){
+            console.log("Falta indicar products/id")
+        }else if(argumento.startsWith("products")){
+            const [, id] = argumento.split("/")
+
+            if(!id){
+                console.log("Falta el id del producto")
+            }else{
+                eliminarProducto(id)
+            }
+
+        }
   }
